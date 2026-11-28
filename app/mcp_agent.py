@@ -3,7 +3,9 @@
 使い方:
     uv run python -m app.mcp_agent --list-tools                 # モデルに見えるツール一覧（APIキー不要）
     uv run python -m app.mcp_agent --trace "LoRAとは何ですか？"   # ツール呼び出しを表示
-
+    ## For Ducker environment (Windows, WSL, Docker, etc.)
+    uv run --env-file .env python -m app.mcp_agent --list-tools             # モデルに見えるツール一覧（APIキー不要）
+    uv run --env-file .env python -m app.mcp_agent --trace "LoRAとは何ですか？"
 第3回の app/agent.py は、tools.py の関数をエージェントに直接登録した。
 このファイルのエージェントは関数を登録しない。設定ファイル（app/mcp_servers.json）に書かれた
 MCP サーバーを起動または接続し、サーバーが公開しているツールを受け取って使う。

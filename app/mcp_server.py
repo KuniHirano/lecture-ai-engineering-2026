@@ -1,8 +1,9 @@
 """第6回: 用語集と各回の要点を MCP サーバーとして公開する。
 
 使い方:
-    uv run python -m app.mcp_agent --list-tools     # このサーバーが公開するツールを一覧する（APIキー不要）
-    uv run python -m app.mcp_server --http          # Streamable HTTP で起動する（http://127.0.0.1:8000/mcp）
+    
+    # このサーバーが公開するツールを一覧する（APIキー不要）
+    uv run --env-file .env python -m app.mcp_server --http          # Streamable HTTP で起動する（http://127.0.0.1:8000/mcp）
 
 引数なしで実行すると stdio（標準入出力）で待ち受ける。これは MCP クライアント（app.mcp_agent など）が
 サブプロセスとして起動する使い方なので、手で実行すると入力待ちのまま止まって見える。
@@ -28,7 +29,7 @@ server = MCPServer(
 server.tool()(tools.search_glossary)
 
 # TODO(宿題・基礎): get_lecture_summary も公開しよう
-
+server.tool()(tools.get_lecture_summary)
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="用語集 MCP サーバー")
